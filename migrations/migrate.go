@@ -3,7 +3,7 @@ package migrations
 import (
 	"fmt"
 
-	"github.com/infradigitaledukasi/ms_maja/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
 	"gorm.io/gorm"
 )
 

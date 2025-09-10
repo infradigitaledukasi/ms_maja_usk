@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/infradigitaledukasi/ms_maja/helpers"
-	"github.com/infradigitaledukasi/ms_maja/repositories"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/repositories"
 	"gopkg.in/oauth2.v3/models"
 )
 

@@ -7,11 +7,11 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/infradigitaledukasi/ms_maja/helpers"
-	"github.com/infradigitaledukasi/ms_maja/models"
-	"github.com/infradigitaledukasi/ms_maja/requests"
-	"github.com/infradigitaledukasi/ms_maja/services"
-	"github.com/infradigitaledukasi/ms_maja/utils"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/requests"
+	"github.com/infradigitaledukasi/ms_maja_usk/services"
+	"github.com/infradigitaledukasi/ms_maja_usk/utils"
 )
 
 type PaymentController struct {

@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/infradigitaledukasi/ms_maja/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
 )
 
 type InvoiceRepository struct {

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/infradigitaledukasi/ms_maja/config"
-	"github.com/infradigitaledukasi/ms_maja/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/config"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
 )
 
 // LogWorkerPool menangani penyimpanan log API secara async

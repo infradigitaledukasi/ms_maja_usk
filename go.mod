@@ -1,4 +1,4 @@
-module github.com/infradigitaledukasi/ms_maja
+module github.com/infradigitaledukasi/ms_maja_usk
 
 go 1.18
 

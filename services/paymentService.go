@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/infradigitaledukasi/ms_maja/helpers"
-	"github.com/infradigitaledukasi/ms_maja/models"
-	"github.com/infradigitaledukasi/ms_maja/utils"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/utils"
 )
 
 type PaymentService interface {

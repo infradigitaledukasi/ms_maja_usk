@@ -1,8 +1,8 @@
 package services
 
 import (
-	"github.com/infradigitaledukasi/ms_maja/models"
-	"github.com/infradigitaledukasi/ms_maja/repositories"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/repositories"
 )
 
 type PaymentTypeService interface {

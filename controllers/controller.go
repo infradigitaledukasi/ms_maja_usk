@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/infradigitaledukasi/ms_maja/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
 )
 
 type Controller struct{}

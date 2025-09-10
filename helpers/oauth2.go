@@ -12,7 +12,7 @@ import (
 	"gopkg.in/oauth2.v3/models"
 	"gopkg.in/oauth2.v3/server"
 
-	"github.com/infradigitaledukasi/ms_maja/config"
+	"github.com/infradigitaledukasi/ms_maja_usk/config"
 )
 
 var Srv *server.Server

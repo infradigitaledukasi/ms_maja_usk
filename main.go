@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 
-	"github.com/infradigitaledukasi/ms_maja/app"
+	"github.com/infradigitaledukasi/ms_maja_usk/app"
 	"github.com/joho/godotenv"
 )
 

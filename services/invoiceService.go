@@ -9,11 +9,11 @@ import (
 	"time"
 
 	"github.com/go-resty/resty/v2"
-	"github.com/infradigitaledukasi/ms_maja/helpers"
-	"github.com/infradigitaledukasi/ms_maja/models"
-	"github.com/infradigitaledukasi/ms_maja/repositories"
-	"github.com/infradigitaledukasi/ms_maja/response"
-	"github.com/infradigitaledukasi/ms_maja/utils"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/repositories"
+	"github.com/infradigitaledukasi/ms_maja_usk/response"
+	"github.com/infradigitaledukasi/ms_maja_usk/utils"
 )
 
 type InvoiceService interface {

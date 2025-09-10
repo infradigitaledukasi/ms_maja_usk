@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/go-resty/resty/v2"
-	"github.com/infradigitaledukasi/ms_maja/config"
-	"github.com/infradigitaledukasi/ms_maja/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/config"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
 	"gorm.io/gorm"
 )
 

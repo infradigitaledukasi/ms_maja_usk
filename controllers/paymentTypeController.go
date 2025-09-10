@@ -5,9 +5,9 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/infradigitaledukasi/ms_maja/helpers"
-	"github.com/infradigitaledukasi/ms_maja/models"
-	"github.com/infradigitaledukasi/ms_maja/services"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/services"
 )
 
 type PaymentTypeController struct {

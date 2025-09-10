@@ -7,14 +7,14 @@ import (
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/infradigitaledukasi/ms_maja/config"
-	"github.com/infradigitaledukasi/ms_maja/controllers"
-	"github.com/infradigitaledukasi/ms_maja/helpers"
-	"github.com/infradigitaledukasi/ms_maja/middlewares"
-	"github.com/infradigitaledukasi/ms_maja/migrations"
-	"github.com/infradigitaledukasi/ms_maja/repositories"
-	"github.com/infradigitaledukasi/ms_maja/services"
-	"github.com/infradigitaledukasi/ms_maja/utils"
+	"github.com/infradigitaledukasi/ms_maja_usk/config"
+	"github.com/infradigitaledukasi/ms_maja_usk/controllers"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/middlewares"
+	"github.com/infradigitaledukasi/ms_maja_usk/migrations"
+	"github.com/infradigitaledukasi/ms_maja_usk/repositories"
+	"github.com/infradigitaledukasi/ms_maja_usk/services"
+	"github.com/infradigitaledukasi/ms_maja_usk/utils"
 	"gorm.io/gorm"
 )
 

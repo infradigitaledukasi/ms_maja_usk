@@ -11,9 +11,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/infradigitaledukasi/ms_maja/config"
-	"github.com/infradigitaledukasi/ms_maja/helpers"
-	"github.com/infradigitaledukasi/ms_maja/models"
+	"github.com/infradigitaledukasi/ms_maja_usk/config"
+	"github.com/infradigitaledukasi/ms_maja_usk/helpers"
+	"github.com/infradigitaledukasi/ms_maja_usk/models"
 	"gopkg.in/oauth2.v3/server"
 )
 
