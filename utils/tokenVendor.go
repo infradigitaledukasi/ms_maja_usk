@@ -135,6 +135,49 @@ func GetTokenMaja(clientID string) (string, error) {
 	return tokenResp.AccessToken, nil
 }
 
+func GetTokenMajaXBTNS(clientID string) (string, error) {
+	const redisKey = "majaxbtns_access_token"
+	ctx := context.Background()
+
+	if config.RedisClient != nil {
+		token, err := config.RedisClient.Get(ctx, redisKey).Result()
+		if err == nil {
+			fmt.Println("🔹 Token diambil dari Redis")
+			return token, nil
+		}
+		log.Println("⚠️ Redis tidak memiliki token, mengambil dari API...")
+	}
+
+	tokenMutex.Lock()
+	defer tokenMutex.Unlock()
+
+	// Double-check setelah mendapatkan lock untuk menghindari race condition
+	if config.RedisClient != nil {
+		token, err := config.RedisClient.Get(ctx, redisKey).Result()
+		if err == nil {
+			fmt.Println("🔹 Token dari Redis (double-check setelah lock)")
+			return token, nil
+		}
+	}
+
+	tokenResp, err := fetchTokenFromAPIBTNS(clientID)
+	if err != nil {
+		return "", err
+	}
+
+	expiration := time.Duration(tokenResp.ExpiresIn-150) * time.Second // Perbaikan: harus dalam detik
+	if config.RedisClient != nil {
+		err := config.RedisClient.Set(ctx, redisKey, tokenResp.AccessToken, expiration).Err()
+		if err != nil {
+			log.Println("❌ Gagal menyimpan token di Redis:", err)
+		} else {
+			log.Println("✅ Token berhasil disimpan di Redis dengan TTL:", expiration)
+		}
+	}
+
+	return tokenResp.AccessToken, nil
+}
+
 // fetchTokenFromAPI - Mengambil token dari API Keycloak dengan logging async
 func fetchTokenFromAPI(updateBy string) (*TokenResponse, error) {
 	url := os.Getenv("IDE_MAJA_TOKEN_HOST") + "/protocol/openid-connect/token"
@@ -143,6 +186,44 @@ func fetchTokenFromAPI(updateBy string) (*TokenResponse, error) {
 	grantType := "password"
 	username := os.Getenv("IDE_MAJA_USERNAME")
 	password := os.Getenv("IDE_MAJA_PASSWORD")
+
+	client := resty.New()
+	resp, err := client.R().
+		SetFormData(map[string]string{
+			"client_id":     clientID,
+			"client_secret": clientSecret,
+			"grant_type":    grantType,
+			"username":      username,
+			"password":      password,
+		}).
+		Post(url)
+
+	if err != nil {
+		return nil, err
+	}
+
+	if resp.StatusCode() != 200 {
+		return nil, fmt.Errorf("gagal mendapatkan token, status code: %d", resp.StatusCode())
+	}
+
+	var tokenResp TokenResponse
+	if err := json.Unmarshal(resp.Body(), &tokenResp); err != nil {
+		return nil, err
+	}
+
+	// Logging async
+	saveLogAsync(url, clientID, grantType, string(resp.Body()), updateBy)
+	fmt.Println("✅ Token baru diperoleh")
+	return &tokenResp, nil
+}
+
+func fetchTokenFromAPIBTNS(updateBy string) (*TokenResponse, error) {
+	url := os.Getenv("IDE_MAJAXBTNS_TOKEN_HOST") + "/protocol/openid-connect/token"
+	clientID := os.Getenv("IDE_MAJAXBTNS_CLIENT_ID")
+	clientSecret := os.Getenv("IDE_MAJAXBTNS_CLIENT_SECRET")
+	grantType := "password"
+	username := os.Getenv("IDE_MAJAXBTNS_USERNAME")
+	password := os.Getenv("IDE_MAJAXBTNS_PASSWORD")
 
 	client := resty.New()
 	resp, err := client.R().
