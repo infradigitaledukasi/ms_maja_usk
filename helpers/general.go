@@ -297,3 +297,15 @@ func ChunkSplit(str string, length int, separator string) string {
 func Trim(s string) string {
 	return strings.TrimSpace(s)
 }
+
+func GenerateRandomVA(length int) (string, error) {
+	va := ""
+	for i := 0; i < length; i++ {
+		num, err := rand.Int(rand.Reader, big.NewInt(10)) // angka 0-9
+		if err != nil {
+			return "", err
+		}
+		va += fmt.Sprintf("%d", num.Int64())
+	}
+	return va, nil
+}

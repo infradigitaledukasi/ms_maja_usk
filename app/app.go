@@ -89,6 +89,7 @@ func setupRoutes(router *gin.Engine, controllers *ControllerContainer) {
 	controllers.AuthController.SetupRoutes(router)
 
 	router.POST("/api/payment/notification", controllers.PaymentController.InvoicePayment)
+	router.POST("/api/payment-btns/notification", controllers.PaymentController.InvoicePaymentBtns)
 
 	authRouter := router.Group("/api")
 	authRouter.Use(middlewares.ValidateStaticToken(helpers.Srv))
