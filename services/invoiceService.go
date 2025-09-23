@@ -273,16 +273,15 @@ func (is *InvoiceServiceImpl) RegisterInvoiceBtns(req models.InvoiceRegistration
 	}
 
 	requestBody := map[string]interface{}{
-		"name":          req.Name,
-		"email":         req.Email,
-		"date":          time.Now().Format("2006-01-02"),
-		"attributes":    []interface{}{},
-		"attribute1":    req.Attribute1,
-		"attribute2":    req.Attribute2,
-		"amount":        req.Amount + req.AdminFee + req.ShippingFee,
-		"items":         items,
-		"paymentMethod": req.PaymentMethod,
-		"va":            va,
+		"name":       req.Name,
+		"email":      req.Email,
+		"date":       time.Now().Format("2006-01-02"),
+		"attributes": []interface{}{},
+		"attribute1": req.Attribute1,
+		"attribute2": req.Attribute2,
+		"amount":     req.Amount + req.AdminFee + req.ShippingFee,
+		"items":      items,
+		"va":         va,
 	}
 
 	resp, err := httpClient.R().
