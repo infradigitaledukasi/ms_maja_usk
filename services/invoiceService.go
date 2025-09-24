@@ -344,9 +344,12 @@ func (is *InvoiceServiceImpl) RegisterInvoiceBtns(req models.InvoiceRegistration
 	if invoiceResp.Data.PaymentMethod == "cc" {
 		urlCCValue = vaNumber
 	} else {
-		vaNumberValue = &vaNumber
-		formatted := helpers.Trim(helpers.ChunkSplit(vaNumber, 4, " "))
+		prefix := os.Getenv("IDE_MAJAXBTNS_KODEBAYAR")
+		vaValue := prefix + vaNumber
+		vaNumberValue = &vaValue
+		formatted := helpers.Trim(helpers.ChunkSplit(vaValue, 4, " "))
 		vaNumberFormatted = &formatted
+
 		finalVaNumber = vaNumber
 	}
 
