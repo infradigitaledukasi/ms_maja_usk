@@ -272,6 +272,8 @@ func (is *InvoiceServiceImpl) RegisterInvoiceBtns(req models.InvoiceRegistration
 		panic(err)
 	}
 
+	prefix := os.Getenv("IDE_MAJAXBTNS_KODEBAYAR")
+
 	requestBody := map[string]interface{}{
 		"name":       req.Name,
 		"email":      req.Email,
@@ -281,7 +283,7 @@ func (is *InvoiceServiceImpl) RegisterInvoiceBtns(req models.InvoiceRegistration
 		"attribute2": req.Attribute2,
 		"amount":     req.Amount + req.AdminFee + req.ShippingFee,
 		"items":      items,
-		"va":         va,
+		"va":         prefix + va,
 	}
 
 	resp, err := httpClient.R().
@@ -344,12 +346,9 @@ func (is *InvoiceServiceImpl) RegisterInvoiceBtns(req models.InvoiceRegistration
 	if invoiceResp.Data.PaymentMethod == "cc" {
 		urlCCValue = vaNumber
 	} else {
-		prefix := os.Getenv("IDE_MAJAXBTNS_KODEBAYAR")
-		vaValue := prefix + vaNumber
-		vaNumberValue = &vaValue
-		formatted := helpers.Trim(helpers.ChunkSplit(vaValue, 4, " "))
+		vaNumberValue = &vaNumber
+		formatted := helpers.Trim(helpers.ChunkSplit(vaNumber, 4, " "))
 		vaNumberFormatted = &formatted
-
 		finalVaNumber = vaNumber
 	}
 
