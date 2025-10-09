@@ -267,7 +267,7 @@ func (is *InvoiceServiceImpl) RegisterInvoiceBtns(req models.InvoiceRegistration
 		})
 	}
 
-	va, err := helpers.GenerateRandomVA(10)
+	va, err := helpers.GenerateRandomVA(8)
 	if err != nil {
 		panic(err)
 	}
