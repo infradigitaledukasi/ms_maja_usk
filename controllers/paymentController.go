@@ -80,10 +80,10 @@ func (c *PaymentController) InvoicePaymentBtns(ctx *gin.Context) {
 
 	url := os.Getenv("APP_URL") + "/api/majaxbtns/payment/notification"
 	reqBody, _ := json.Marshal(req)
-	invoice, _ := c.invService.GetInvoiceByVANumber(req.VA)
+	invoice, _ := c.invService.GetInvoiceByVANumber("711117" + req.VA)
 
 	logParams := &models.LogApi{
-		Name:         "IDE Maja Callback Payment Notification",
+		Name:         "IDE Maja BTNS Callback Payment Notification",
 		Url:          url,
 		Method:       "POST",
 		Header:       "",
